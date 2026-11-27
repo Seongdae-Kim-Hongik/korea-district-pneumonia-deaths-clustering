@@ -1,0 +1,134 @@
+[
+ {
+  "column": "ext__pop80_share",
+  "key": "pop80_share",
+  "label_en": "Population aged 80+ share (%)",
+  "label_ko": "Population aged 80+ share (%)"
+ },
+ {
+  "column": "ext__basic_livelihood_rate",
+  "key": "basic_livelihood_rate",
+  "label_en": "Basic-livelihood security recipient rate (%)",
+  "label_ko": "Basic-livelihood security recipient rate (%)"
+ },
+ {
+  "column": "ext__tertiary_educated_share",
+  "key": "tertiary_educated_share",
+  "label_en": "Tertiary-educated share (%)",
+  "label_ko": "Tertiary-educated share (%)"
+ },
+ {
+  "column": "ext__ltc_hospitals_per100k_65",
+  "key": "ltc_hospitals_per_100k_65",
+  "label_en": "Long-term care hospitals per 100k aged 65+",
+  "label_ko": "Long-term care hospitals per 100k aged 65+"
+ },
+ {
+  "column": "ext__im_specialists_per100k",
+  "key": "im_specialists_per_100k",
+  "label_en": "Internal-medicine specialists per 100k",
+  "label_ko": "Internal-medicine specialists per 100k"
+ },
+ {
+  "column": "ext__moderate_pa_rate",
+  "key": "moderate_pa_rate",
+  "label_en": "Moderate-or-higher physical activity rate (SR %)",
+  "label_ko": "Moderate-or-higher physical activity rate (SR %)"
+ },
+ {
+  "column": "ext__urban_population_share",
+  "key": "urban_population_share",
+  "label_en": "Urban-zone population share (%)",
+  "label_ko": "Urban-zone population share (%)"
+ },
+ {
+  "column": "ext__physicians_per_1000",
+  "key": "physicians_per_1000",
+  "label_en": "Physicians per 1000",
+  "label_ko": "Physicians per 1000"
+ },
+ {
+  "column": "ext__sex_ratio",
+  "key": "sex_ratio",
+  "label_en": "Sex ratio (men per 100 women)",
+  "label_ko": "Sex ratio (men per 100 women)"
+ },
+ {
+  "column": "ext__fiscal_independence",
+  "key": "fiscal_independence",
+  "label_en": "Fiscal independence (%)",
+  "label_ko": "Fiscal independence (%)"
+ },
+ {
+  "column": "ext__hit_and_run_rate",
+  "key": "hit_and_run_rate",
+  "label_en": "Hit-and-run traffic accident rate (%)",
+  "label_ko": "Hit-and-run traffic accident rate (%)"
+ },
+ {
+  "column": "ext__traffic_culture_index",
+  "key": "traffic_culture_index",
+  "label_en": "Traffic culture index",
+  "label_ko": "Traffic culture index"
+ },
+ {
+  "column": "ext__fires_per_10000",
+  "key": "fires_per_10000",
+  "label_en": "Fires per 10 000 residents",
+  "label_ko": "Fires per 10 000 residents"
+ },
+ {
+  "column": "ext__older_single_household_share",
+  "key": "older_single_household_share",
+  "label_en": "Older-adult single-person household share (%)",
+  "label_ko": "Older-adult single-person household share (%)"
+ },
+ {
+  "column": "ext__general_hospitals_per_100k",
+  "key": "general_hospitals_per_100k",
+  "label_en": "General hospitals per 100k",
+  "label_ko": "General hospitals per 100k"
+ },
+ {
+  "column": "ext__walking_rate",
+  "key": "walking_practice_rate",
+  "label_en": "Walking practice rate (SR %)",
+  "label_ko": "Walking practice rate (SR %)"
+ },
+ {
+  "column": "ext__public_sport_fac_per100k",
+  "key": "public_sports_facilities_per_100k",
+  "label_en": "Public sports facilities per 100k",
+  "label_ko": "Public sports facilities per 100k"
+ },
+ {
+  "column": "ext__village_sport_fac_per100k",
+  "key": "village_sports_facilities_per_100k",
+  "label_en": "Village sports facilities per 100k",
+  "label_ko": "Village sports facilities per 100k"
+ },
+ {
+  "column": "ext__obesity_rate",
+  "key": "obesity_rate_sr",
+  "label_en": "Obesity rate (self-reported SR %)",
+  "label_ko": "Obesity rate (self-reported SR %)"
+ },
+ {
+  "column": "ext__high_risk_drinking",
+  "key": "high_risk_drinking_rate",
+  "label_en": "High-risk drinking rate (SR %)",
+  "label_ko": "High-risk drinking rate (SR %)"
+ },
+ {
+  "column": "ext__smoking_rate",
+  "key": "current_smoking_rate",
+  "label_en": "Current smoking rate (SR %)",
+  "label_ko": "Current smoking rate (SR %)"
+ },
+ {
+  "column": "ext__screening_uptake",
+  "key": "screening_uptake",
+  "label_en": "Health screening uptake (%)",
+  "label_ko": "Health screening uptake (%)"
+ }
+]

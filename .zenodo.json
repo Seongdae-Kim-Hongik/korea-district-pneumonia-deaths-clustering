@@ -1,0 +1,22 @@
+{
+ "title": "Analysis code for a district-level Bayesian spatiotemporal study of pneumonia deaths in Korea, 2011-2024",
+ "upload_type": "software",
+ "license": "MIT",
+ "version": "1.0.0",
+ "creators": [
+  {
+   "name": "Kim, Seongdae",
+   "affiliation": "Hongik University",
+   "orcid": "0000-0002-1525-0091"
+  }
+ ],
+ "keywords": [
+  "pneumonia",
+  "mortality",
+  "spatiotemporal",
+  "BYM2",
+  "INLA",
+  "Korea"
+ ],
+ "description": "Analysis code (code only) for a district-level spatiotemporal study of pneumonia deaths in Korea, 2011-2024."
+}

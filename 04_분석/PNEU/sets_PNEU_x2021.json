@@ -1,0 +1,277 @@
+{
+ "tag": "PNEU",
+ "outcome_column": "ext__pneu_deaths",
+ "outcome_label_en": "Deaths from pneumonia (ICD-10 J12-J18), Statistics Korea cause-of-death statistics by district, both sexes, annual, 2011-2024",
+ "disease_en": "Pneumonia mortality",
+ "disease_ko": "PNEU",
+ "pathway": "host defense / aspiration / care setting / social vulnerability / acute-care access / cold / activity (walking as one factor among several)",
+ "offset": "ext__pneu_pop",
+ "exclude_years": [
+  2020,
+  2021
+ ],
+ "forced": [
+  "ext__urban_population_share",
+  "ext__physicians_per_1000",
+  "ext__sex_ratio",
+  "ext__fiscal_independence",
+  "ext__pop80_share"
+ ],
+ "negative_controls": [
+  "ext__hit_and_run_rate",
+  "ext__traffic_culture_index",
+  "ext__fires_per_10000"
+ ],
+ "offset_E_column": "E_std",
+ "offset_E_file": "PNEU_Estd.csv",
+ "offset_E_label": "age-standardised expected pneumonia deaths (indirect standardisation to national annual rates; reference dataset E)",
+ "graph": "593-edge contact graph (ST_GRAPH)",
+ "population_override": [
+  {
+   "year": 2023,
+   "fbd_region": "경상남도창원시",
+   "population": 1009038,
+   "source": "KOSIS 2023 resident registration total, integrated Changwon city (corrected 2023 population)"
+  }
+ ],
+ "sensitivity_only_extra": [
+  "ext__ill_defined_death_share",
+  "ext__moderate_pa_rate",
+  "ext__high_risk_drinking",
+  "ext__obesity_rate",
+  "ext__medical_aid1_per100k",
+  "ext__im_specialists_per100k",
+  "ext__screening_uptake",
+  "ext__tertiary_educated_share"
+ ],
+ "version": "x2021",
+ "fixed_on": "fixed before model fitting",
+ "sets": {
+  "S1_narrative_full": [
+   "ext__influenza_vaccination_rate",
+   "ext__smoking_rate",
+   "ext__chewing_discomfort_65plus",
+   "ext__ltc_hospitals_per100k_65",
+   "ext__older_single_household_share",
+   "ext__basic_livelihood_rate",
+   "ext__general_hospitals_per_100k",
+   "ext__annual_mean_temperature",
+   "ext__walking_rate"
+  ],
+  "S2_core": [
+   "ext__influenza_vaccination_rate",
+   "ext__smoking_rate",
+   "ext__chewing_discomfort_65plus",
+   "ext__ltc_hospitals_per100k_65",
+   "ext__older_single_household_share",
+   "ext__basic_livelihood_rate"
+  ],
+  "S3_host_defence": [
+   "ext__influenza_vaccination_rate",
+   "ext__smoking_rate",
+   "ext__chewing_discomfort_65plus"
+  ],
+  "S4_care_setting": [
+   "ext__ltc_hospitals_per100k_65",
+   "ext__general_hospitals_per_100k"
+  ],
+  "S5_social_vulnerability": [
+   "ext__older_single_household_share",
+   "ext__basic_livelihood_rate"
+  ],
+  "S6_environment_activity": [
+   "ext__annual_mean_temperature",
+   "ext__walking_rate"
+  ]
+ },
+ "transform": {
+  "ext__urban_population_share": "none",
+  "ext__physicians_per_1000": "none",
+  "ext__sex_ratio": "none",
+  "ext__fiscal_independence": "none",
+  "ext__pop80_share": "none",
+  "ext__hit_and_run_rate": "none",
+  "ext__traffic_culture_index": "none",
+  "ext__fires_per_10000": "none",
+  "ext__walking_rate": "none",
+  "ext__moderate_pa_rate": "none",
+  "ext__public_sport_fac_per100k": "none",
+  "ext__village_sport_fac_per100k": "none",
+  "ext__obesity_rate": "none",
+  "ext__smoking_rate": "none",
+  "ext__high_risk_drinking": "none",
+  "ext__basic_livelihood_rate": "none",
+  "ext__screening_uptake": "none",
+  "ext__influenza_vaccination_rate": "none",
+  "ext__chewing_discomfort_65plus": "none",
+  "ext__ltc_hospitals_per100k_65": "none",
+  "ext__older_single_household_share": "none",
+  "ext__general_hospitals_per_100k": "none",
+  "ext__annual_mean_temperature": "none",
+  "ext__tertiary_educated_share": "none",
+  "ext__ill_defined_death_share": "none",
+  "ext__medical_aid1_per100k": "none",
+  "ext__im_specialists_per100k": "none"
+ },
+ "expected_direction": {
+  "ext__influenza_vaccination_rate": "- (vaccination lowers influenza and secondary bacterial pneumonia deaths)",
+  "ext__smoking_rate": "+ (impaired mucociliary clearance and pneumococcal risk)",
+  "ext__chewing_discomfort_65plus": "+ (poor oral health and dysphagia raise aspiration pneumonia risk)",
+  "ext__ltc_hospitals_per100k_65": "+ (concentration of frail residents, institutional transmission and in-facility deaths)",
+  "ext__older_single_household_share": "+ (isolation delays care seeking)",
+  "ext__basic_livelihood_rate": "+ (deprivation, comorbidity and crowding)",
+  "ext__general_hospitals_per_100k": "- (acute care access)",
+  "ext__annual_mean_temperature": "- (colder districts have longer respiratory virus seasons)",
+  "ext__walking_rate": "- (physical activity, one factor among several)"
+ },
+ "rules": {
+  "vif_action": "drop",
+  "likelihood": "lower WAIC of Poisson / negative binomial with fixed controls only",
+  "set_choice": "lowest WAIC; within 4, fewer variables",
+  "credible": "95% CrI excludes 1",
+  "vif_drop": 10,
+  "multiverse_specs": 200,
+  "main_model_note": "Principal model = S1_narrative_full (eight district factors after the VIF rule + five fixed controls); sets are not changed after fitting.",
+  "years": [
+   2011,
+   2024
+  ],
+  "windows": {
+   "W1_2011-15": [
+    2011,
+    2015
+   ],
+   "W2_2016-19": [
+    2016,
+    2019
+   ],
+   "W3_2020-24": [
+    2020,
+    2024
+   ]
+  },
+  "covid_post_from": 2020,
+  "windows_note": "three pre-specified periods",
+  "main_set": "S1_narrative_full"
+ },
+ "note": "PNEU = pneumonia deaths (J12-J18), Statistics Korea cause-of-death statistics, resident population denominator.",
+ "extra_columns": {
+  "ext__pneu_deaths": [
+   "EXT_canonical_pool_PNEU.csv",
+   "pneu_deaths"
+  ],
+  "ext__pneu_pop": [
+   "EXT_canonical_pool_PNEU.csv",
+   "pneu_pop"
+  ],
+  "ext__urban_population_share": [
+   "EXT_canonical_pool_PNEU.csv",
+   "urban_population_share"
+  ],
+  "ext__physicians_per_1000": [
+   "EXT_canonical_pool_PNEU.csv",
+   "physicians_per_1000"
+  ],
+  "ext__sex_ratio": [
+   "EXT_canonical_pool_PNEU.csv",
+   "sex_ratio"
+  ],
+  "ext__fiscal_independence": [
+   "EXT_canonical_pool_PNEU.csv",
+   "fiscal_independence"
+  ],
+  "ext__pop80_share": [
+   "EXT_canonical_pool_PNEU.csv",
+   "pop80_share"
+  ],
+  "ext__hit_and_run_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "hit_and_run_rate"
+  ],
+  "ext__traffic_culture_index": [
+   "EXT_canonical_pool_PNEU.csv",
+   "traffic_culture_index"
+  ],
+  "ext__fires_per_10000": [
+   "EXT_canonical_pool_PNEU.csv",
+   "fires_per_10000"
+  ],
+  "ext__annual_mean_temperature": [
+   "EXT_canonical_pool_PNEU.csv",
+   "annual_mean_temperature"
+  ],
+  "ext__basic_livelihood_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "basic_livelihood_rate"
+  ],
+  "ext__chewing_discomfort_65plus": [
+   "EXT_canonical_pool_PNEU.csv",
+   "chewing_discomfort_65plus"
+  ],
+  "ext__general_hospitals_per_100k": [
+   "EXT_canonical_pool_PNEU.csv",
+   "general_hospitals_per_100k"
+  ],
+  "ext__high_risk_drinking": [
+   "EXT_canonical_pool_PNEU.csv",
+   "high_risk_drinking"
+  ],
+  "ext__ill_defined_death_share": [
+   "EXT_canonical_pool_PNEU.csv",
+   "ill_defined_death_share"
+  ],
+  "ext__im_specialists_per100k": [
+   "EXT_canonical_pool_PNEU.csv",
+   "im_specialists_per100k"
+  ],
+  "ext__influenza_vaccination_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "influenza_vaccination_rate"
+  ],
+  "ext__ltc_hospitals_per100k_65": [
+   "EXT_canonical_pool_PNEU.csv",
+   "ltc_hospitals_per100k_65"
+  ],
+  "ext__medical_aid1_per100k": [
+   "EXT_canonical_pool_PNEU.csv",
+   "medical_aid1_per100k"
+  ],
+  "ext__moderate_pa_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "moderate_pa_rate"
+  ],
+  "ext__obesity_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "obesity_rate"
+  ],
+  "ext__older_single_household_share": [
+   "EXT_canonical_pool_PNEU.csv",
+   "older_single_household_share"
+  ],
+  "ext__public_sport_fac_per100k": [
+   "EXT_canonical_pool_PNEU.csv",
+   "public_sport_fac_per100k"
+  ],
+  "ext__screening_uptake": [
+   "EXT_canonical_pool_PNEU.csv",
+   "screening_uptake"
+  ],
+  "ext__smoking_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "smoking_rate"
+  ],
+  "ext__tertiary_educated_share": [
+   "EXT_canonical_pool_PNEU.csv",
+   "tertiary_educated_share"
+  ],
+  "ext__village_sport_fac_per100k": [
+   "EXT_canonical_pool_PNEU.csv",
+   "village_sport_fac_per100k"
+  ],
+  "ext__walking_rate": [
+   "EXT_canonical_pool_PNEU.csv",
+   "walking_rate"
+  ]
+ },
+ "sens_note": "2020-2021 excluded"
+}
